@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+}
+
+html, body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Grunge texture overlay */
+.grunge-bg {
+  background-color: #0a0a0a;
+  background-image:
+    radial-gradient(circle at 15% 25%, rgba(227, 6, 19, 0.12) 0%, transparent 35%),
+    radial-gradient(circle at 85% 75%, rgba(227, 6, 19, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.02) 0%, transparent 60%);
+  position: relative;
+}
+
+.grunge-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.015) 2px,
+      rgba(255, 255, 255, 0.015) 4px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.grunge-bg > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Red paint slash under titles */
+.red-slash {
+  display: inline-block;
+  position: relative;
+}
+.red-slash::after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  bottom: -6px;
+  height: 8px;
+  background: #e30613;
+  transform: skew(-12deg);
+  z-index: -1;
+  opacity: 0.95;
+}
+
+/* Distressed title shadow */
+.distressed {
+  text-shadow:
+    2px 2px 0 rgba(0, 0, 0, 0.8),
+    -1px -1px 0 rgba(227, 6, 19, 0.2);
+  letter-spacing: 0.02em;
+}
+
+/* Card hover */
+.menu-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.menu-card:hover {
+  transform: translateY(-4px);
+  border-color: #e30613;
+  box-shadow: 0 18px 40px -10px rgba(227, 6, 19, 0.35);
+}
+
+/* Stamp / badge */
+.stamp {
+  border: 3px solid #fff;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  transform: rotate(-6deg);
+  background: rgba(0,0,0,0.6);
+}
+
+/* Diagonal red ribbon */
+.ribbon {
+  background: #e30613;
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%);
+  padding: 0.4rem 1.2rem;
+  display: inline-block;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Scroll reveal helper */
+.fade-up {
+  animation: fade-up 0.8s ease-out both;
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

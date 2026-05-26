@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir c:\\\\Joco\\\\burger)",
+      "Bash(npm install *)"
+    ]
+  }
+}
